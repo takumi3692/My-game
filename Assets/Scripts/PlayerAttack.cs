@@ -1,0 +1,45 @@
+using UnityEngine;
+using System.Collections;
+
+public class PlayerAttack : MonoBehaviour
+{
+    //攻撃オブジェクト
+    [SerializeField] private Collider2D attackCollider;
+    //攻撃持続時間
+    [SerializeField] private float attackTime = 0.5f;
+    //攻撃中の判定は基本オフ
+    private bool isAttacking = false;
+    private Animator anim;
+
+    void Start()
+    {
+        attackCollider.enabled = false;
+        anim = GetComponent<Animator>();
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0) && isAttacking == false)
+        {
+            StartCoroutine(Attack());
+        }
+    }
+
+    private IEnumerator Attack()
+    {
+        //攻撃なのでtrue
+        isAttacking = true;
+        //当たり判定起動
+        attackCollider.enabled = true;
+        //攻撃アニメーション
+        anim.SetBool("Attack",true);
+        //待機時間
+        yield return new WaitForSeconds(attackTime);
+        //当たり判定停止
+        attackCollider.enabled = false;
+        //攻撃アニメーションオフ
+        anim.SetBool("Attack",false);
+        //攻撃を終わらせるためfalse
+        isAttacking = false;
+    }
+}
