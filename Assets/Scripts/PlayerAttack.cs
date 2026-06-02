@@ -5,8 +5,10 @@ public class PlayerAttack : MonoBehaviour
 {
     //攻撃オブジェクト
     [SerializeField] private Collider2D attackCollider;
+    //攻撃開始までの遅延時間
+    [SerializeField] private float attackStartDelay = 0.2f; 
     //攻撃持続時間
-    [SerializeField] private float attackTime = 0.5f;
+    [SerializeField] private float attackTime = 0.3f;
     //攻撃中の判定は基本オフ
     private bool isAttacking = false;
     private Animator anim;
@@ -29,10 +31,12 @@ public class PlayerAttack : MonoBehaviour
     {
         //攻撃なのでtrue
         isAttacking = true;
-        //当たり判定起動
-        attackCollider.enabled = true;
         //攻撃アニメーション
         anim.SetBool("Attack",true);
+        //待機時間
+        yield return new WaitForSeconds(attackStartDelay);
+        //当たり判定起動
+        attackCollider.enabled = true;
         //待機時間
         yield return new WaitForSeconds(attackTime);
         //当たり判定停止

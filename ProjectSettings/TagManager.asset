@@ -16,7 +16,7 @@ TagManager:
   - Ground
   - Enemy
   - Player
-  - 
+  - UI
   - 
   - 
   - 
@@ -57,6 +57,9 @@ TagManager:
     locked: 0
   - name: hitbox
     uniqueID: 1003114001
+    locked: 0
+  - name: UI
+    uniqueID: 2810605651
     locked: 0
   m_RenderingLayers:
   - Default
