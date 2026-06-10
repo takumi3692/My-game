@@ -17,7 +17,6 @@ public class Player : MonoBehaviour
     private bool isGround;
     //Animatorを入れる箱
     private Animator anim;
-    
 
     //開始時に一度だけ処理する
     void Start()

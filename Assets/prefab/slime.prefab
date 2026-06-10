@@ -522,6 +522,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef86965469ab7224695e80c131a79df5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHp
-  hp: 3
+  hp: 1
   invincibleTime: 0.5
   blinkingTime: 0.1

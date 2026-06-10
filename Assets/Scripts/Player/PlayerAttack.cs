@@ -12,11 +12,14 @@ public class PlayerAttack : MonoBehaviour
     //攻撃中の判定は基本オフ
     private bool isAttacking = false;
     private Animator anim;
+    // 【新しく追加】音管理スクリプトを入れる変数
+    private PlayerSound playerSound;
 
     void Start()
     {
         attackCollider.enabled = false;
         anim = GetComponent<Animator>();
+        playerSound = GetComponent<PlayerSound>(); 
     }
 
     void Update()
@@ -31,6 +34,11 @@ public class PlayerAttack : MonoBehaviour
     {
         //攻撃なのでtrue
         isAttacking = true;
+        //SEを鳴らす
+        if (playerSound != null)
+        {
+            playerSound.PlayAttackSE();
+        }
         //攻撃アニメーション
         anim.SetBool("Attack",true);
         //待機時間
